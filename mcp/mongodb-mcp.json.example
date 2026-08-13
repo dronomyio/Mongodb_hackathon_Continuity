@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "mongodb-continuity": {
+      "command": "npx",
+      "args": ["-y", "mongodb-mcp-server@latest", "--readOnly"],
+      "env": {
+        "MDB_MCP_CONNECTION_STRING": "<paste-your-MongoDB-Atlas-connection-string-here>",
+        "MDB_MCP_READ_ONLY": "true"
+      }
+    }
+  }
+}

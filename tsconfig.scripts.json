@@ -1,0 +1,15 @@
+{
+  "comment": "Type-checks the operational scripts. They run through tsx and are never emitted, so this config is noEmit only and keeps the server build's rootDir intact.",
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "noEmit": true
+  },
+  "include": ["scripts", "server"]
+}

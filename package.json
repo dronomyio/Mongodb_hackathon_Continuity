@@ -1,0 +1,52 @@
+{
+  "name": "continuity-voice-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A persistent MongoDB-backed ElevenLabs voice agent for production handoffs.",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "tsx watch server/index.ts",
+    "dev:client": "vite --host 0.0.0.0",
+    "build": "npm run build:client && npm run build:server",
+    "build:client": "vite build",
+    "build:server": "tsc -p tsconfig.server.json",
+    "start": "node dist-server/index.js",
+    "verify": "tsx scripts/verify.ts && tsx scripts/verify-http.ts",
+    "verify:http": "tsx scripts/verify-http.ts",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json --noEmit && tsc -p tsconfig.scripts.json",
+    "seed": "tsx server/seed.ts",
+    "memory:index": "tsx scripts/setup-vector-index.ts",
+    "memory:backfill": "tsx scripts/backfill-memory.ts",
+    "agent:provision": "tsx scripts/provision-elevenlabs.ts",
+    "voice:design": "tsx scripts/design-voice.ts",
+    "voice:import": "tsx scripts/import-voice.ts",
+    "mcp:setup": "npx mongodb-mcp-server@latest setup",
+    "mcp:readonly": "npx -y mongodb-mcp-server@latest --readOnly",
+    "mongodb:skills": "npx skills add mongodb/agent-skills"
+  },
+  "dependencies": {
+    "@elevenlabs/react": "^0.11.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mongodb": "^6.12.0",
+    "morgan": "^1.10.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/morgan": "^1.9.9",
+    "@types/node": "^22.10.5",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  }
+}

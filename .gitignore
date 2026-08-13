@@ -1,0 +1,9 @@
+node_modules/
+dist-client/
+dist-server/
+.env
+.env.*
+!.env.example
+.DS_Store
+npm-debug.log*
+voice-previews/

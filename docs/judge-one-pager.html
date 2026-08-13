@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Continuity — One Page</title>
+<style>
+  :root {
+    color-scheme: light;
+    --surface-1: #fcfcfb;
+    --page: #f9f9f7;
+    --ink-1: #0b0b0b;
+    --ink-2: #52514e;
+    --ink-muted: #898781;
+    --hairline: #e1e0d9;
+    --rule: #c3c2b7;
+    --border: rgba(11, 11, 11, 0.10);
+    --mongo: #1baf7a;
+    --eleven: #2a78d6;
+    --accent: #eb6834;
+    --good: #0ca30c;
+    --critical: #d03b3b;
+    --wash: rgba(11, 11, 11, 0.04);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --surface-1: #1a1a19; --page: #0d0d0d; --ink-1: #fff; --ink-2: #c3c2b7;
+      --hairline: #2c2c2a; --rule: #383835; --border: rgba(255,255,255,.10);
+      --mongo: #199e70; --eleven: #3987e5; --accent: #d95926; --wash: rgba(255,255,255,.05);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --surface-1: #1a1a19; --page: #0d0d0d; --ink-1: #fff; --ink-2: #c3c2b7;
+    --hairline: #2c2c2a; --rule: #383835; --border: rgba(255,255,255,.10);
+    --mongo: #199e70; --eleven: #3987e5; --accent: #d95926; --wash: rgba(255,255,255,.05);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--page); color: var(--ink-1);
+    font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased;
+  }
+  .sheet { max-width: 940px; margin: 0 auto; padding: 30px 22px 60px; }
+
+  .hero { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; margin-bottom: 22px; }
+  .eyebrow { font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-muted); font-weight: 600; }
+  h1 { font-size: 30px; margin: 7px 0 8px; letter-spacing: -0.02em; }
+  .pitch { font-size: 17px; color: var(--ink-2); max-width: 62ch; margin: 0; }
+  .pitch b { color: var(--ink-1); font-weight: 600; }
+  button.theme {
+    background: var(--surface-1); color: var(--ink-2); border: 1px solid var(--border);
+    border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap;
+  }
+
+  .stack { display: grid; gap: 14px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 780px) { .row2 { grid-template-columns: 1fr; } .hero { flex-direction: column; } }
+
+  .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 17px 19px; }
+  .card.lead { border-left: 3px solid var(--accent); }
+  h2 { font-size: 15px; margin: 0 0 9px; }
+  h2 .tag { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted); margin-left: 8px; }
+  p { margin: 0 0 10px; color: var(--ink-2); }
+  p:last-child { margin-bottom: 0; }
+  strong { color: var(--ink-1); font-weight: 600; }
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12.5px;
+    background: var(--wash); padding: 1px 5px; border-radius: 4px; color: var(--ink-1);
+  }
+
+  ul { margin: 0 0 10px; padding-left: 19px; color: var(--ink-2); }
+  li { margin-bottom: 6px; }
+  li:last-child { margin-bottom: 0; }
+  li b { color: var(--ink-1); font-weight: 600; }
+
+  ol.demo { list-style: none; margin: 0; padding: 0; counter-reset: d; }
+  ol.demo li { position: relative; padding: 0 0 12px 34px; color: var(--ink-2); }
+  ol.demo li:last-child { padding-bottom: 0; }
+  ol.demo li::before {
+    counter-increment: d; content: counter(d);
+    position: absolute; left: 0; top: 1px; width: 22px; height: 22px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 11.5px; background: var(--wash);
+    color: var(--ink-2); border: 1px solid var(--border); font-variant-numeric: tabular-nums;
+  }
+  ol.demo li b { color: var(--ink-1); font-weight: 600; }
+
+  .contrast { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .contrast > div { padding: 12px 14px; font-size: 13.5px; }
+  .contrast > div:first-child { border-right: 1px solid var(--border); }
+  .contrast h3 { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted); margin: 0 0 6px; }
+  @media (max-width: 780px) { .contrast { grid-template-columns: 1fr; } .contrast > div:first-child { border-right: none; border-bottom: 1px solid var(--border); } }
+
+  .pre {
+    font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.65;
+    background: var(--wash); border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+    color: var(--ink-1); margin: 0 0 10px; white-space: pre;
+  }
+  .pre em { color: var(--accent); font-style: normal; font-weight: 600; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+  th { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted); font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+
+  .badges { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 2px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 3px 10px;
+    border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); background: var(--surface-1);
+  }
+  .badge i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .badge.m i { background: var(--mongo); }
+  .badge.e i { background: var(--eleven); }
+  .check { color: var(--good); font-weight: 700; }
+
+  footer { color: var(--ink-muted); font-size: 12.5px; border-top: 1px solid var(--hairline); margin-top: 20px; padding-top: 13px; }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="hero">
+    <div>
+      <div class="eyebrow">MongoDB × ElevenLabs · Persistent Context</div>
+      <h1>Continuity</h1>
+      <p class="pitch">A voice-first handoff agent for film and live-event crews. It captures what changed during a shift, and <b>surfaces what the crew already learned</b> the next time a similar problem appears.</p>
+      <div class="badges" style="margin-top:12px">
+        <span class="badge m"><i></i>Atlas Vector Search</span>
+        <span class="badge m"><i></i>Embedding + Reranking API</span>
+        <span class="badge m"><i></i>Agent Skills</span>
+        <span class="badge m"><i></i>MCP Server</span>
+        <span class="badge e"><i></i>ElevenLabs Agents</span>
+        <span class="badge e"><i></i>Provisioned from code</span>
+      </div>
+    </div>
+    <button class="theme" id="themeBtn" type="button">Dark</button>
+  </div>
+
+  <div class="stack">
+
+    <div class="card lead">
+      <h2>The problem</h2>
+      <p>It is 6:20 PM on night two of a shoot. The night unit takes over in ten minutes. The outgoing gaffer knows the practical lamp has to sit at twenty percent for scene fourteen, because the cue changed <em>after</em> the call sheet was printed. She has four minutes, a radio in one hand and a cable coil in the other.</p>
+      <p>If she remembers to say it and he remembers to hear it, nothing goes wrong. That is not a system — it is luck, repeated nightly, by tired people. Missing it costs a reshoot.</p>
+    </div>
+
+    <div class="row2">
+      <div class="card">
+        <h2>What it does</h2>
+        <ul>
+          <li><b>Opens with risk, not a greeting.</b> Open threads arrive ordered by consequence for the next handoff, ranked in the database.</li>
+          <li><b>Writes state mid-sentence.</b> The agent logs constraints and resolves items by voice, while the operator is still talking.</li>
+          <li><b>Recalls what was solved before.</b> "Didn't we hit this last night?" is answered from resolved threads and previous calls.</li>
+          <li><b>Turns tonight into tomorrow's knowledge.</b> The post-call transcript is chunked into the same retrievable memory.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Why it isn't a basic RAG app</h2>
+        <p>The resemblance is real, so here is the precise difference:</p>
+        <ul>
+          <li>The corpus is a <b>by-product of the agent's own prior actions</b>. Nothing is ingested — memory accumulates because work happened.</li>
+          <li>Retrieval feeds an agent that then <b>changes the state it retrieved from</b>, in the same conversation.</li>
+          <li><b>Two retrieval systems coexist</b> with different correctness requirements, and the agent is told which is which.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>The mechanism <span class="tag">why Vector Search is load-bearing</span></h2>
+      <div class="pre">operator asks   "did the water short anything out?"
+
+the record says "rain machine flooded the eastern cable run
+                and shorted a <em>distro box</em>"
+
+shared words    <em>the</em></div>
+      <p>No content word overlaps. Keyword search returns nothing and the crew loses a fix they already found. Recall is two-stage: <code>$vectorSearch</code> pre-filtered on <code>projectId</code> — a tenant boundary, not an optimisation — then reranked against the operator's actual words, because cosine similarity over a seven-word spoken question is noisy.</p>
+      <div class="contrast">
+        <div>
+          <h3>Current state</h3>
+          <p style="margin:0">Open threads. Deterministic query, ordered by a stored <code>severityRank</code>. Must be exact. <strong>If it fails, the session cannot start.</strong></p>
+        </div>
+        <div>
+          <h3>Long-term memory</h3>
+          <p style="margin:0">Resolved threads, resolution notes, past transcript passages. Semantic and ranked. <strong>If it fails, the session starts without it.</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row2">
+      <div class="card">
+        <h2>MongoDB, specifically</h2>
+        <table>
+          <tbody>
+            <tr><td><span class="check">✓</span></td><td><strong>Vector Search</strong> over one polymorphic <code>memory_units</code> collection, so recall is a single query across threads, resolutions, and transcripts</td></tr>
+            <tr><td><span class="check">✓</span></td><td><strong>Embedding <em>and</em> Reranking API</strong> — asymmetric input types, cross-encoder second stage</td></tr>
+            <tr><td><span class="check">✓</span></td><td><strong>Agent Skills applied, not just vendored</strong> — the Computed Pattern fixed a real defect: sorting on the severity string is lexical, and put "low" above "medium"</td></tr>
+            <tr><td><span class="check">✓</span></td><td><strong>MCP Server</strong> read-only, with committed prompts that verify the vector index's filter fields actually exist</td></tr>
+            <tr><td><span class="check">✓</span></td><td><strong>Automated embedding</strong> supported as an opt-in mode; the default path works on any Atlas tier</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>ElevenLabs, specifically</h2>
+        <table>
+          <tbody>
+            <tr><td><span class="check">✓</span></td><td><strong>Provisioned from code</strong> — prompt, four tools, voice, signed-URL auth, and webhook, all idempotent from one script</td></tr>
+            <tr><td><span class="check">✓</span></td><td><strong>Tools attached by <code>tool_ids</code></strong>, because inline tools have been server-rejected since July 2025 — and the SDK still accepts them locally, so this is a trap</td></tr>
+            <tr><td><span class="check">✓</span></td><td><strong>Voice chosen for the job</strong>: calm, low-mid register, high stability. It reads a risk list over set noise, so predictable delivery beats expressive delivery</td></tr>
+            <tr><td><span class="check">✓</span></td><td><strong>Signed URLs only.</strong> The API key never reaches the browser</td></tr>
+            <tr><td><span class="check">✓</span></td><td><strong>Post-call webhook</strong> HMAC-verified over raw bytes, with the 30-minute tolerance their own SDK uses</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Demo sequence <span class="tag">two minutes</span></h2>
+      <ol class="demo">
+        <li><b>Start the session.</b> The agent opens with critical items in risk order, with related prior context already recalled.</li>
+        <li><b>Ask whether the rain machine has caused trouble before.</b> Recall returns last night's flooded cable run and the exact fix — raise the distro box, tape a drip loop.</li>
+        <li><b>State a new constraint.</b> It appears in the panel while you are still speaking. This is the state being live, not mocked.</li>
+        <li><b>Resolve an item aloud</b>, with a specific note about what was actually done.</li>
+        <li><b>End the call and start a new one.</b> The opening brief is different, and the note just recorded is now retrievable by voice.</li>
+      </ol>
+    </div>
+
+    <div class="row2">
+      <div class="card">
+        <h2>Engineering honesty</h2>
+        <p>An adversarial review pass after implementation found two defects that a fully green test run had passed straight through:</p>
+        <ul>
+          <li>A header-merge order bug that broke <b>every write and every session start</b>.</li>
+          <li><code>createdAt</code> in both <code>$set</code> and <code>$setOnInsert</code> — rejected by MongoDB, so <b>every post-call webhook 500'd</b> and no transcript ever reached memory.</li>
+        </ul>
+        <p>Both fixed and now guarded. The lesson is in the repo: the tests only exercised webhook <em>rejection</em>, which proved nothing about acceptance. 31 checks now run without a database or an API key.</p>
+      </div>
+
+      <div class="card">
+        <h2>What we would build next</h2>
+        <ul>
+          <li><b>Hybrid retrieval</b> with <code>$rankFusion</code>. The data is full of proper nouns — "the eastern rail", "page 32" — where lexical matching beats embeddings and the two should be fused.</li>
+          <li><b>Cross-production memory</b>, opt-in: the same rain machine floods on every show, and that lesson is currently trapped behind a tenant boundary.</li>
+          <li><b>Per-user identity</b> in front of session creation, replacing the shared operator key.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    Not an anti-project: no dashboard as the headline, no basic RAG, no Streamlit. The browser panel exists to visibly react while the agent writes — the deliverable is the conversation. Full detail in <code>ARCHITECTURE.md</code>, <code>CONTEXT.md</code>, and <code>CODE_TOUR.md</code>.
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var btn = document.getElementById("themeBtn");
+  function sync() {
+    btn.textContent = document.documentElement.getAttribute("data-theme") === "dark" ? "Light" : "Dark";
+  }
+  btn.addEventListener("click", function () {
+    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    sync();
+  });
+  if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+    document.documentElement.setAttribute("data-theme", "dark");
+  }
+  sync();
+})();
+</script>
+</body>
+</html>
